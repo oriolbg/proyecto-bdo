@@ -63,7 +63,7 @@ public class IncidenciaServiceImpl implements IncidenciaService {
         log.info("Cambiando estado de incidencia id={} a {}", id, nuevoEstado);
 
         if (nuevoEstado == null) {
-            throw new MyBusinessException("El nuevo estado es obligatorio");
+            throw new IllegalArgumentException("El nuevo estado es obligatorio");
         }
 
         Incidencia incidenciaActual = incidenciaRepository.findById(id)
