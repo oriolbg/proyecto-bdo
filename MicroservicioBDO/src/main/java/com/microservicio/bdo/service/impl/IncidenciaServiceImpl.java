@@ -70,6 +70,11 @@ public class IncidenciaServiceImpl implements IncidenciaService {
                 .orElseThrow(() -> new NoDataFoundException("No se encontró la incidencia con id: " + id));
 
         if (incidenciaActual.getEstado() == EstadoIncidencia.CERRADA) {
+            //Si la incidencia está CERRADA y se quiere cambiar el estado a CERRADA nuevamente, devolvemos el DTO y no ejecutamos ningun proceso en la base de datos
+            if (nuevoEstado == EstadoIncidencia.CERRADA) {
+                log.info("La incidencia id={} ya se encuentra en estado CERRADA; no se realizan cambios", id);
+                return incidenciaMapper.toDto(incidenciaActual);
+            }
             log.warn("Intento de modificar incidencia cerrada id={}", id);
             throw new MyBusinessException("Una incidencia en estado CERRADA no puede reabrirse ni cambiar de estado");
         }
