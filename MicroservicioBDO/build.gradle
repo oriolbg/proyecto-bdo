@@ -30,6 +30,10 @@ dependencies {
 	// Source: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-devtools
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 
+	// Lombok
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+
 	// Testing
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

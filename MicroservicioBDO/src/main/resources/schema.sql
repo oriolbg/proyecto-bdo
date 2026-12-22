@@ -33,10 +33,13 @@ CREATE TABLE incidencia (
         CHECK (estado IN ('ABIERTA', 'EN_CURSO', 'CERRADA'))
 );
 
--- ==========================================
--- Datos de ejemplo iniciales
--- ==========================================
+/*
+==========================================
+Datos de ejemplo iniciales
+==========================================
+*/
 
+-- Datos de ejemplo iniciales a usar como base
 INSERT INTO usuario (nombre, email) VALUES
     ('Ana García', 'ana.garcia@soporte.com'),
     ('Carlos López', 'carlos.lopez@soporte.com'),
