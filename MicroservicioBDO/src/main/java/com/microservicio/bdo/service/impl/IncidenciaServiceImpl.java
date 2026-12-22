@@ -28,6 +28,18 @@ public class IncidenciaServiceImpl implements IncidenciaService {
     private final UsuarioRepository usuarioRepository;
 
     @Override
+    @Transactional(readOnly = true)
+    public List<IncidenciaDTO> consultarIncidencias(EstadoIncidencia estado) {
+        List<Incidencia> incidencias = (estado != null)
+                ? incidenciaRepository.findByEstado(estado)
+                : incidenciaRepository.findAll();
+
+        return incidencias.stream()
+                .map(incidenciaMapper::toDto)
+                .toList();
+    }
+
+    @Override
     public IncidenciaDTO crearIncidencia(IncidenciaDTO incidenciaDTO) {
         log.info("Creando nueva incidencia: {}", incidenciaDTO.getTitulo());
 
@@ -44,18 +56,6 @@ public class IncidenciaServiceImpl implements IncidenciaService {
         log.info("Incidencia creada correctamente con id={}", guardada.getId());
 
         return incidenciaMapper.toDto(guardada);
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public List<IncidenciaDTO> consultarIncidencias(EstadoIncidencia estado) {
-        List<Incidencia> incidencias = (estado != null)
-                ? incidenciaRepository.findByEstado(estado)
-                : incidenciaRepository.findAll();
-
-        return incidencias.stream()
-                .map(incidenciaMapper::toDto)
-                .toList();
     }
 
     @Override

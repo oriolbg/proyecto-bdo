@@ -174,4 +174,34 @@ public class IncidenciaServiceImplTest {
         verify(usuarioRepository).findById(usuarioIdInexistente);
         verify(incidenciaRepository, never()).save(any(Incidencia.class));
     }
+
+    @Test
+    @DisplayName("Proceso de Cambio de Estado - Incidencia CERRADA con nuevo estado CERRADA - Servicio devuelve la incidencia sin realizar operaciones")
+    void cambiarEstado_cuandoIncidenciaEstaCerradaYNuevoEstadoEsCerrada_debeDevolverDtoSinGuardar() {
+        // Arrange
+        Long idIncidencia = 5L;
+        Incidencia incidenciaCerrada = new Incidencia();
+        incidenciaCerrada.setId(idIncidencia);
+        incidenciaCerrada.setEstado(EstadoIncidencia.CERRADA);
+
+        IncidenciaDTO dtoEsperado = IncidenciaDTO.builder()
+                .id(idIncidencia)
+                .estado(EstadoIncidencia.CERRADA)
+                .build();
+
+        when(incidenciaRepository.findById(idIncidencia)).thenReturn(Optional.of(incidenciaCerrada));
+        when(incidenciaMapper.toDto(incidenciaCerrada)).thenReturn(dtoEsperado);
+
+        // Act
+        IncidenciaDTO resultado = incidenciaService.cambiarEstado(idIncidencia, EstadoIncidencia.CERRADA);
+
+        // Assert
+        assertNotNull(resultado);
+        assertEquals(idIncidencia, resultado.getId());
+        assertEquals(EstadoIncidencia.CERRADA, resultado.getEstado());
+
+        verify(incidenciaRepository).findById(idIncidencia);
+        verify(incidenciaRepository, never()).save(any(Incidencia.class));
+        verify(incidenciaMapper).toDto(incidenciaCerrada);
+    }
 }

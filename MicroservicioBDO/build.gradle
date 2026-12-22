@@ -22,19 +22,22 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 
-	// Source: https://mvnrepository.com/artifact/com.h2database/h2
+	//H2 Console --> Source: https://mvnrepository.com/artifact/com.h2database/h2
 	//Habilitamos la consola de la base de datos por URL
 	implementation 'org.springframework.boot:spring-boot-h2console'
 	runtimeOnly("com.h2database:h2")
 
-	// Source: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-devtools
+	//DevTools --> Source: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-devtools
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 
-	// Lombok
+	//Lombok --> Source: https://mvnrepository.com/artifact/org.projectlombok/lombok
 	compileOnly 'org.projectlombok:lombok'
 	annotationProcessor 'org.projectlombok:lombok'
 
-	// Testing
+	//Open API --> Source: https://mvnrepository.com/artifact/org.springdoc/springdoc-openapi-starter-webmvc-ui
+	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0")
+
+	//Testing
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
