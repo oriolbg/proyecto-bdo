@@ -1,0 +1,336 @@
+{
+  "info": {
+    "_postman_id": "b5c2691e-ca0b-41c8-bebe-9df57d77f6a3",
+    "name": "BDO",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "568122"
+  },
+  "item": [
+    {
+      "name": "Consultar Incidencias",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/bdo/api/incidencias",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "bdo",
+            "api",
+            "incidencias"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar Incidencias - MethodArgumentTypeMismatchException",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/bdo/api/incidencias?estado=PAUSADA",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "bdo",
+            "api",
+            "incidencias"
+          ],
+          "query": [
+            {
+              "key": "estado",
+              "value": "PAUSADA"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Incidencia Usuario",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"titulo\": \"Error al generar factura en PDF\",\r\n  \"descripcion\": \"Al pulsar el botón de generación del listado de facturas muestra un mensaje de error con un detalle de error SQLException.\",\r\n  \"prioridad\": \"ALTA\",\r\n  \"usuarioAsignado\": {\r\n    \"id\": 3\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/bdo/api/incidencias",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "bdo",
+            "api",
+            "incidencias"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Incidencia",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"titulo\": \"Error al descargar factura en PDF\",\r\n  \"descripcion\": \"Al pulsar el botón de descarga en el listado de facturas se produce un timeout.\",\r\n  \"prioridad\": \"ALTA\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/bdo/api/incidencias",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "bdo",
+            "api",
+            "incidencias"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Incidencia - MethodArgumentNotValidException",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"titulo\": \"\",\r\n  \"descripcion\": \"Al pulsar el botón de descarga en el listado de facturas se produce un timeout.\",\r\n  \"prioridad\": \"ALTA\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/bdo/api/incidencias",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "bdo",
+            "api",
+            "incidencias"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Incidencia - HttpMessageNotReadableException",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"titulo\": \"\"\r\n  \"descripcion\": \"Al pulsar el botón de descarga en el listado de facturas se produce un timeout.\",\r\n  \"prioridad\": \"ALTA\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/bdo/api/incidencias",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "bdo",
+            "api",
+            "incidencias"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Incidencia - HttpMessageNotReadableException Valor Permitido",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"titulo\": \"Error al descargar factura en PDF\",\r\n  \"descripcion\": \"Al pulsar el botón de descarga en el listado de facturas se produce un timeout.\",\r\n  \"prioridad\": \"MUY URGENTE\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/bdo/api/incidencias",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "bdo",
+            "api",
+            "incidencias"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cambiar estado incidencia - CERRADA",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"estado\": \"CERRADA\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/bdo/api/incidencias/5/estado",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "bdo",
+            "api",
+            "incidencias",
+            "5",
+            "estado"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cambiar estado incidencia - NoDataFoundException",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"estado\": \"CERRADA\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/bdo/api/incidencias/999/estado",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "bdo",
+            "api",
+            "incidencias",
+            "999",
+            "estado"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cambiar estado incidencia - IllegalArgumentException",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"estado\": null\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/bdo/api/incidencias/1/estado",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "bdo",
+            "api",
+            "incidencias",
+            "1",
+            "estado"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cambiar estado incidencia - EN_CURSO",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"estado\": \"EN_CURSO\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/bdo/api/incidencias/4/estado",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "bdo",
+            "api",
+            "incidencias",
+            "4",
+            "estado"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
