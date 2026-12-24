@@ -1,4 +1,4 @@
-package com.microservicio.bdo.controller;
+package com.microservicio.bdo.config;
 
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;

@@ -82,10 +82,10 @@ MicroservicioBDO/
     │   ├── java/com/microservicio/bdo/
     │   │   ├── BdoApplication.java
     │   │   ├── config/
-    │   │   │   └── WebConfig.java                    # Configuración CORS (/bdo/api/**)
+    │   │   │   ├── WebConfig.java                    # Configuración CORS (/bdo/api/**)
+        │   │   └── OpenApiConfig.java                # Metadatos globales de Swagger/OpenAPI
     │   │   ├── controller/
     │   │   │   ├── IncidenciaController.java         # Endpoints REST documentados con OpenAPI
-    │   │   │   └── OpenApiConfig.java                # Metadatos globales de Swagger/OpenAPI
     │   │   ├── dto/
     │   │   │   ├── IncidenciaDTO.java
     │   │   │   ├── UsuarioDTO.java
