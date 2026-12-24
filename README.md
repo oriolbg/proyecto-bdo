@@ -8,7 +8,7 @@
 Solución full-stack para la gestión del ciclo de vida de incidencias, compuesta por un **microservicio backend REST en Spring Boot** y un **frontend web nativo en HTML5, CSS3 y JavaScript**.
 
 * 📘 **Documentación detallada del Backend:** [`MicroservicioBDO/README.md`](MicroservicioBDO/README.md)
-* 📙 **Documentación detallada del Frontend:** [`frontend/README.md`](frontend/README.md)
+* 📙 **Documentación detallada del Frontend:** [`UsuarioWebBDO/README.md`](UsuarioWebBDO/README.md)
 
 ---
 
